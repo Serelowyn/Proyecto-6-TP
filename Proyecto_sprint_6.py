@@ -39,3 +39,10 @@ platform_sales = df_games.groupby("platform")["global_sales"].sum().sort_values(
 platform_sales.plot(kind="bar")
 plt.title("ventas globales por plataforma")
 plt.show()
+
+# Boxplot de ventas por plataforma
+plt.figure(figsize=(12,6))
+sns.boxplot(x="platform", y="global_sales", data=df_games)
+plt.xticks(rotation=90)
+plt.title("Distribución de ventas globales por plataforma")
+plt.show()
