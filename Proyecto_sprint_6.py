@@ -31,3 +31,11 @@ df_games["year_of_release"].value_counts().sort_index().plot(kind="bar", figsize
 plt.title("num de juegos lanzados por año")
 plt.show()
 # R = sí lo son, se puede ver perfectamente una curva en el aumento de las ventas y en la caida o perdida en un determinado periodo de tiempo, lo cual nos ayuda para varias cosas: podemos hacer analisis basandonos en esto y el contexto general que tenemos; podemos tener una base solida para empezar el recorrido del analisis, etc.
+
+# Observa cómo varían las ventas de una plataforma a otra. Elige las plataformas con las mayores ventas totales y construye una distribución basada en los datos de cada año. Busca las plataformas que solían ser populares pero que ahora no tienen ventas. ¿Cuánto tardan generalmente las nuevas plataformas en aparecer y las antiguas en desaparecer?
+
+plt.figure(figsize=(12,6))
+platform_sales = df_games.groupby("platform")["global_sales"].sum().sort_values(ascending=False)
+platform_sales.plot(kind="bar")
+plt.title("ventas globales por plataforma")
+plt.show()
