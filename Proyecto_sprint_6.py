@@ -46,3 +46,11 @@ sns.boxplot(x="platform", y="global_sales", data=df_games)
 plt.xticks(rotation=90)
 plt.title("Distribución de ventas globales por plataforma")
 plt.show()
+
+# Correlación reseñas vs ventas (ejemplo PS4)
+plt.figure(figsize=(12,6))
+ps4 = df_games[df_games["platform"]=="PS4"]
+sns.scatterplot(x="user_score", y="global_sales", data=ps4)
+plt.title("Relación entre reseñas de usuarios y ventas en PS4")
+plt.show()
+print(ps4[["user_score","global_sales"]].corr())
