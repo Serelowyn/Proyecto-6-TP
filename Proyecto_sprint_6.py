@@ -40,6 +40,32 @@ platform_sales = df_games.groupby("platform")["global_sales"].sum().sort_values(
 platform_sales.plot(kind="bar")
 plt.title("ventas globales por plataforma")
 plt.show()
+# R las mas significativas son PS2, X360 y PS3
+
+#se hace la agrupacion necesaria. primero ocupamos las ventas por año, luego sacamos las 5 mas grandes del listado y de ahi hacemos los graficos para tener una forma visual de ver la evolucion en ventas
+platform_year_sales = df_games.groupby(["platform","year_of_release"])["global_sales"].sum().reset_index()
+top_platforms = df_games.groupby("platform")["global_sales"].sum().nlargest(5).index
+top_data = platform_year_sales[platform_year_sales["platform"].isin(top_platforms)]
+
+# Gráfico de líneas para las plataformas top5
+plt.figure(figsize=(12,6))
+sns.lineplot(data=top_data, x="year_of_release", y="global_sales", hue="platform")
+plt.title("evolucion de ventas globales por plataforma del top5")
+plt.show()
+
+# Identificar plataformas que dejaron de vender (último año con ventas)
+last_sales = platform_year_sales.groupby("platform")["year_of_release"].max().sort_values()
+print("ultimo año con ventas por plataforma:\n", last_sales)
+
+# Identificar plataformas nuevas (primer año con ventas)
+first_sales = platform_year_sales.groupby("platform")["year_of_release"].min().sort_values()
+print("1er año con ventas por plataforma:\n", first_sales)
+
+# Calcular duración promedio del ciclo de vida de las plataformas
+lifespan = last_sales - first_sales
+lifespan_mean = lifespan.mean()
+print(f"duracion promedio del ciclo de vida en años:, {lifespan_mean: .2f} años")
+
 
 # Boxplot de ventas por plataforma
 plt.figure(figsize=(12,6))
@@ -48,10 +74,15 @@ plt.xticks(rotation=90)
 plt.title("Distribución de ventas globales por plataforma")
 plt.show()
 
-# Correlación reseñas vs ventas (ejemplo PS4)
-plt.figure(figsize=(12,6))
-ps4 = df_games[df_games["platform"]=="PS4"]
-sns.scatterplot(x="user_score", y="global_sales", data=ps4)
-plt.title("Relación entre reseñas de usuarios y ventas en PS4")
-plt.show()
-print(ps4[["user_score","global_sales"]].corr())
+# # Correlación reseñas vs ventas (ejemplo PS4)
+# plt.figure(figsize=(12,6))
+# ps4 = df_games[df_games["platform"]=="PS4"]
+# sns.scatterplot(x="user_score", y="global_sales", data=ps4)
+# plt.title("Relación entre reseñas de usuarios y ventas en PS4")
+# plt.show()
+# print(ps4[["user_score","global_sales"]].corr())
+
+
+
+
+
