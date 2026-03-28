@@ -26,7 +26,7 @@ df_games.info()
 
 # Paso 3. Analiza los datos
 
-# Mira cuántos juegos fueron lanzados en diferentes años. ¿Son significativos los datos de cada período?
+#Mira cuántos juegos fueron lanzados en diferentes años. ¿Son significativos los datos de cada período?
 df_games["year_of_release"].value_counts().sort_index().plot(kind="bar", figsize=(12,6))
 plt.title("num de juegos lanzados por año")
 plt.show()
@@ -47,31 +47,31 @@ platform_year_sales = df_games.groupby(["platform","year_of_release"])["global_s
 top_platforms = df_games.groupby("platform")["global_sales"].sum().nlargest(5).index
 top_data = platform_year_sales[platform_year_sales["platform"].isin(top_platforms)]
 
-# Gráfico de líneas para las plataformas top5
+#grafico de líneas para las plataformas top5
 plt.figure(figsize=(12,6))
 sns.lineplot(data=top_data, x="year_of_release", y="global_sales", hue="platform")
 plt.title("evolucion de ventas globales por plataforma del top5")
 plt.show()
 
-# Identificar plataformas que dejaron de vender (último año con ventas)
+#identificar plataformas que dejaron de vender (último año con ventas)
 last_sales = platform_year_sales.groupby("platform")["year_of_release"].max().sort_values()
 print("ultimo año con ventas por plataforma:\n", last_sales)
 
-# Identificar plataformas nuevas (primer año con ventas)
+#identificar plataformas nuevas (primer año con ventas)
 first_sales = platform_year_sales.groupby("platform")["year_of_release"].min().sort_values()
 print("1er año con ventas por plataforma:\n", first_sales)
 
-# Calcular duración promedio del ciclo de vida de las plataformas
+#calcular duración promedio del ciclo de vida de las plataformas
 lifespan = last_sales - first_sales
 lifespan_mean = lifespan.mean()
 print(f"duracion promedio del ciclo de vida en años:, {lifespan_mean: .2f} años")
 
 
-# Boxplot de ventas por plataforma
+#grafico de boxplot de ventas por plataforma
 plt.figure(figsize=(12,6))
 sns.boxplot(x="platform", y="global_sales", data=df_games)
 plt.xticks(rotation=90)
-plt.title("Distribución de ventas globales por plataforma")
+plt.title("distribucion de ventas globales por plataforma")
 plt.show()
 
 # # Correlación reseñas vs ventas (ejemplo PS4)
@@ -84,9 +84,32 @@ plt.show()
 
 # Determina para qué período debes tomar datos. Para hacerlo mira tus respuestas a las preguntas anteriores. Los datos deberían permitirte construir un modelo para 2017.
 
-
 # Trabaja solo con los datos que consideras relevantes. Ignora los datos de años anteriores.
+
+#filtrar datos entre 2013 (se escogio este año ya qyue fue el de salida del xboxone y del ps4 que es la ultima generacion del data set) y 2016
+df_period = df_games[(df_games["year_of_release"] >= 2013) & (df_games["year_of_release"] <= 2016)]
+
+#ver cuantos registros quedaron
+print("num de juegos en el período 2013 – 2016:", len(df_period))
+
+#ver las plataformas mas relevantes en este rango
+platform_sales_period = df_period.groupby("platform")["global_sales"].sum().sort_values(ascending=False)
+print("ventas totales por plataforma (2013 – 2016):\n", platform_sales_period)
+
+#grafico de evolicion de ventas por año para las plataformas top5
+top_platforms_period = platform_sales_period.nlargest(5).index
+top_data_period = df_period[df_period["platform"].isin(top_platforms_period)]
+
+plt.figure(figsize=(12,6))
+sns.lineplot(data=top_data_period, x="year_of_release", y="global_sales", hue="platform")
+plt.title("evolucion de ventas globales por plataforma (2013 – 2016)")
+plt.show()
+
 # ¿Qué plataformas son líderes en ventas? ¿Cuáles crecen y cuáles se reducen? Elige varias plataformas potencialmente rentables.
+
+# R = las plataformas que son lideres en ventas en este periodo de tiempo son: Ps4, ps3, xONE, 3ds y x360. En este caso desde el 2013, que fue el lanzamiento de la nueva generacion, todas tuvieron un declive en ventas y la unica que logro subir o recuperarse un poco fue la 3ds. Recuerdo que en este periodo de tiempo las personas criticaban el catalogo tan pobre de la nueva generacion ya que era casi el mismo que el de la generacion pasada, por lo cual podria haber afectado eso para ps4 y xONE.
+
+
 # Crea un diagrama de caja para las ventas globales de todos los juegos, desglosados por plataforma. ¿Son significativas las diferencias en las ventas? ¿Qué sucede con las ventas promedio en varias plataformas? Describe tus hallazgos.
 # Mira cómo las reseñas de usuarios y profesionales afectan las ventas de una plataforma popular (tu elección). Crea un gráfico de dispersión y calcula la correlación entre las reseñas y las ventas. Saca conclusiones.
 # Teniendo en cuenta tus conclusiones compara las ventas de los mismos juegos en otras plataformas.
