@@ -111,6 +111,23 @@ plt.show()
 
 
 # Crea un diagrama de caja para las ventas globales de todos los juegos, desglosados por plataforma. ¿Son significativas las diferencias en las ventas? ¿Qué sucede con las ventas promedio en varias plataformas? Describe tus hallazgos.
+
+# Diagrama de caja de ventas globales por plataforma
+plt.figure(figsize=(14,6))
+sns.boxplot(x="platform", y="global_sales", data=df_games)
+plt.xticks(rotation=90)
+plt.title("distribucion de ventas globales por plataforma")
+plt.show()
+
+# Calcular promedio de ventas por plataforma
+avg_sales = df_games.groupby("platform")["global_sales"].mean().sort_values(ascending=False)
+print(avg_sales)
+
+# R = Las ventas globales se pueden visualizar que tienen un patron comun, y es que dentro de su periodo de vida, los ingresos se concentran entre 0 y 20 en su gran mayoria. ahora, visualmente, apreciamos que la mayoria presentan una media muy parecida, que realmente la media solo tiene 3 plataformas que se salen de lo comun (gb, nes y wii). Es una forma distinta de visualizar la info porque anteriormente analizamos las ventas totales, pero como aqui vemos mas la distribucion, quizas veamos cosas distintas o presentadas de formas distintas... PS2 tiene ventas acumuladas enormes, pero la gran mayoria de sus juegos vendieron poco; su exito se debe a la cantidad de juegos y algunos blockbusters y demas tiendas que vendian estos articulos, no a que todos sus juegos fueran grandes exitos
+
+
 # Mira cómo las reseñas de usuarios y profesionales afectan las ventas de una plataforma popular (tu elección). Crea un gráfico de dispersión y calcula la correlación entre las reseñas y las ventas. Saca conclusiones.
+
+
 # Teniendo en cuenta tus conclusiones compara las ventas de los mismos juegos en otras plataformas.
 # Echa un vistazo a la distribución general de los juegos por género. ¿Qué se puede decir de los géneros más rentables? ¿Puedes generalizar acerca de los géneros con ventas altas y bajas?
