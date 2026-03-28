@@ -33,7 +33,7 @@ plt.show()
 # R = sí lo son, se puede ver perfectamente una curva en el aumento de las ventas y en la caida o perdida en un determinado periodo de tiempo, lo cual nos ayuda para varias cosas: podemos hacer analisis basandonos en esto y el contexto general que tenemos; podemos tener una base solida para empezar el recorrido del analisis, etc.
 
 
-# Observa cómo varían las ventas de una plataforma a otra. Elige las plataformas con las mayores ventas totales y construye una distribución basada en los datos de cada año. Busca las plataformas que solían ser populares pero que ahora no tienen ventas. ¿Cuánto tardan generalmente las nuevas plataformas en aparecer y las antiguas en desaparecer?
+# Observa cómo varían las ventas de una plataforma a otra. Elige las plataformas con las mayores ventas totales y construye una distribución basada en los datos de cada año. Busca las plataformas que solían ser populares pero que ahora no tienen ventas. ¿Cuánto tardan generalmente las nuevas plataformas en aparecer y las antiguas en desaparecer? R = suelen tardar entre 2 a 3 años en alcanzar su peak desde su lanzamiento y, despues de eso, tardan entre 6 a 10 años en sacar la proxima generacion.
 
 plt.figure(figsize=(12,6))
 platform_sales = df_games.groupby("platform")["global_sales"].sum().sort_values(ascending=False)
@@ -82,7 +82,12 @@ plt.show()
 # plt.show()
 # print(ps4[["user_score","global_sales"]].corr())
 
+# Determina para qué período debes tomar datos. Para hacerlo mira tus respuestas a las preguntas anteriores. Los datos deberían permitirte construir un modelo para 2017.
 
 
-
-
+# Trabaja solo con los datos que consideras relevantes. Ignora los datos de años anteriores.
+# ¿Qué plataformas son líderes en ventas? ¿Cuáles crecen y cuáles se reducen? Elige varias plataformas potencialmente rentables.
+# Crea un diagrama de caja para las ventas globales de todos los juegos, desglosados por plataforma. ¿Son significativas las diferencias en las ventas? ¿Qué sucede con las ventas promedio en varias plataformas? Describe tus hallazgos.
+# Mira cómo las reseñas de usuarios y profesionales afectan las ventas de una plataforma popular (tu elección). Crea un gráfico de dispersión y calcula la correlación entre las reseñas y las ventas. Saca conclusiones.
+# Teniendo en cuenta tus conclusiones compara las ventas de los mismos juegos en otras plataformas.
+# Echa un vistazo a la distribución general de los juegos por género. ¿Qué se puede decir de los géneros más rentables? ¿Puedes generalizar acerca de los géneros con ventas altas y bajas?
