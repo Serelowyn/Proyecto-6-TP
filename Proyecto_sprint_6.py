@@ -126,8 +126,63 @@ print(avg_sales)
 # R = Las ventas globales se pueden visualizar que tienen un patron comun, y es que dentro de su periodo de vida, los ingresos se concentran entre 0 y 20 en su gran mayoria. ahora, visualmente, apreciamos que la mayoria presentan una media muy parecida, que realmente la media solo tiene 3 plataformas que se salen de lo comun (gb, nes y wii). Es una forma distinta de visualizar la info porque anteriormente analizamos las ventas totales, pero como aqui vemos mas la distribucion, quizas veamos cosas distintas o presentadas de formas distintas... PS2 tiene ventas acumuladas enormes, pero la gran mayoria de sus juegos vendieron poco; su exito se debe a la cantidad de juegos y algunos blockbusters y demas tiendas que vendian estos articulos, no a que todos sus juegos fueran grandes exitos
 
 
-# Mira cómo las reseñas de usuarios y profesionales afectan las ventas de una plataforma popular (tu elección). Crea un gráfico de dispersión y calcula la correlación entre las reseñas y las ventas. Saca conclusiones.
+# Mira cómo las reseñas de usuarios y profesionales afectan las ventas de una plataforma popular (tu elección). Crea un gráfico de dispersión y calcula la correlación entre las reseñas y las ventas. Saca conclusiones. (Mi eleccion es ps4)
+
+#filtrar datos de una plataforma popular (ejemplo: PS4)
+ps4 = df_games[df_games["platform"] == "PS4"]
+
+#grafico de dispersion: reseñas de usuarios vs ventas
+plt.figure(figsize=(12,6))
+sns.scatterplot(x="user_score", y="global_sales", data=ps4)
+plt.title("relacion reseñas de usuarios y ventas en ps4")
+plt.show()
+
+#grafico de dispersion: reseñas de criticos vs ventas
+plt.figure(figsize=(12,6))
+sns.scatterplot(x="critic_score", y="global_sales", data=ps4)
+plt.title("relacion entre reseñas de criticos y ventas en ps4")
+plt.show()
+
+#calcular correlaciones
+corr_user = ps4[["user_score","global_sales"]].corr()
+corr_critic = ps4[["critic_score","global_sales"]].corr()
+
+print("Correlacion reseñas de usuarios vs ventas:\n", corr_user)
+print("Correlacion entre reseñas de criticos vs ventas:\n", corr_critic)
 
 
 # Teniendo en cuenta tus conclusiones compara las ventas de los mismos juegos en otras plataformas.
+
+#elegir un juego popular "Call of Duty: Black Ops"
+game_name = "Call of Duty: Black Ops"
+
+#filtrar datos de ese juego en todas las plataformas
+game_data = df_games[df_games["name"] == game_name]
+
+#mostrar ventas por plataforma
+print("ventas por plataforma: ", game_name)
+print(game_data[["platform","global_sales","user_score","critic_score"]])
+
+#grafico de barras comparando ventas por plataforma
+plt.figure(figsize=(10,6))
+sns.barplot(x="platform", y="global_sales", data=game_data)
+plt.title(f"ventas globales de '{game_name}' por plataforma")
+plt.show()
+
 # Echa un vistazo a la distribución general de los juegos por género. ¿Qué se puede decir de los géneros más rentables? ¿Puedes generalizar acerca de los géneros con ventas altas y bajas?
+
+#ventas totales por genero
+genre_sales = df_games.groupby("genre")["global_sales"].sum().sort_values(ascending=False)
+print("ventas globales por genero:\n", genre_sales)
+
+#grafico de barras de ventas globales por genero
+plt.figure(figsize=(12,6))
+sns.barplot(x=genre_sales.index, y=genre_sales.values)
+plt.xticks(rotation=45)
+plt.title("ventas globales por genero")
+plt.ylabel("ventas (millones)")
+plt.show()
+
+#ventas promedio por genero
+avg_genre_sales = df_games.groupby("genre")["global_sales"].mean().sort_values(ascending=False)
+print("ventas promedio por genero:\n", avg_genre_sales)
