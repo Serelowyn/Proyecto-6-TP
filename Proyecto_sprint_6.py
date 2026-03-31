@@ -3,6 +3,7 @@
 import pandas as pd
 from matplotlib import pyplot as plt
 import seaborn as sns
+from scipy import stats
 
 # --------------- Fin de las Importaciones
 
@@ -61,7 +62,7 @@ print("ultimo año con ventas por plataforma:\n", last_sales)
 first_sales = platform_year_sales.groupby("platform")["year_of_release"].min().sort_values()
 print("1er año con ventas por plataforma:\n", first_sales)
 
-#calcular duración promedio del ciclo de vida de las plataformas
+#calcular duracion promedio del ciclo de vida de las plataformas
 lifespan = last_sales - first_sales
 lifespan_mean = lifespan.mean()
 print(f"duracion promedio del ciclo de vida en años:, {lifespan_mean: .2f} años")
@@ -200,7 +201,7 @@ for region in ["na_sales","eu_sales","jp_sales"]:
     plt.ylabel("entas en milloines")
     plt.show()
 
-# Top 5 géneros por región
+#top5 generos por region
 for region in ["na_sales","eu_sales","jp_sales"]:
     top_genres = df_games.groupby("genre")[region].sum().nlargest(5)
     print(f"top5 generos en {region.upper()}:\n", top_genres, "\n")
@@ -211,7 +212,7 @@ for region in ["na_sales","eu_sales","jp_sales"]:
     plt.ylabel("Ventas (millones)")
     plt.show()
 
-# Impacto de ESRB por región
+#impacto de ESRB por region
 for region in ["na_sales","eu_sales","jp_sales"]:
     esrb_sales = df_games.groupby("rating")[region].sum().sort_values(ascending=False)
     print(f"ventas por clasificacion ESRB en {region.upper()}:\n", esrb_sales, "\n")
@@ -221,3 +222,33 @@ for region in ["na_sales","eu_sales","jp_sales"]:
     plt.title(f"ventas por ESRB en {region.upper()}")
     plt.ylabel("ventas en milloines")
     plt.show()
+    
+#parte 5 : Paso 5. Prueba las siguientes hipótesis:
+
+# — Las calificaciones promedio de los usuarios para las plataformas Xbox One y PC son las mismas.
+# — Las calificaciones promedio de los usuarios para los géneros de Acción y Deportes son diferentes.
+# Establece tu mismo el valor de umbral alfa.
+# Explica:
+# — Cómo formulaste las hipótesis nula y alternativa.
+# — Qué criterio utilizaste para probar las hipótesis y por qué.
+
+#se filtrar datos validos (sin NaN)
+xbox_scores = df_games[(df_games["platform"]=="XOne") & (df_games["user_score"].notna())]["user_score"]
+pc_scores   = df_games[(df_games["platform"]=="PC") & (df_games["user_score"].notna())]["user_score"]
+
+action_scores = df_games[(df_games["genre"]=="Action") & (df_games["user_score"].notna())]["user_score"]
+sports_scores = df_games[(df_games["genre"]=="Sports") & (df_games["user_score"].notna())]["user_score"]
+
+#h1: xbox one vs pcgamer
+t_stat1, p_val1 = stats.ttest_ind(xbox_scores, pc_scores, equal_var=False)
+print("xbox one vs pc -> t-stat:", t_stat1, "p-value:", p_val1)
+
+#h2: accion vs deportes
+t_stat2, p_val2 = stats.ttest_ind(action_scores, sports_scores, equal_var=False)
+print("accion vs deportes -> t-stat:", t_stat2, "p-value:", p_val2)
+
+# Nivel de significancia
+alpha = 0.05
+print("\nConclusiones:")
+print("Hipótesis 1 (Xbox vs PC):", "Rechazo H0" if p_val1 < alpha else "No rechazo H0")
+print("Hipótesis 2 (Acción vs Deportes):", "Rechazo H0" if p_val2 < alpha else "No rechazo H0")
