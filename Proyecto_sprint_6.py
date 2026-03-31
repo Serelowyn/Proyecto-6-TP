@@ -104,13 +104,22 @@ print("num de juegos en el período 2013 – 2016:", len(df_period))
 platform_sales_period = df_period.groupby("platform")["global_sales"].sum().sort_values(ascending=False)
 print("ventas totales por plataforma (2013 – 2016):\n", platform_sales_period)
 
-#grafico de evolicion de ventas por año para las plataformas top5
+#filtrar datos entre 2013 y 2016 y crear copia segura
+df_period = df_games[(df_games["year_of_release"] >= 2013) & (df_games["year_of_release"] <= 2016)].copy()
+
+#asegurar que las columnas sean numnericas
+df_period["year_of_release"] = pd.to_numeric(df_period["year_of_release"], errors="coerce")
+df_period["global_sales"] = pd.to_numeric(df_period["global_sales"], errors="coerce")
+
+#seleccion de plataformas top5 en el periodo
+platform_sales_period = df_period.groupby("platform")["global_sales"].sum().sort_values(ascending=False)
 top_platforms_period = platform_sales_period.nlargest(5).index
 top_data_period = df_period[df_period["platform"].isin(top_platforms_period)]
 
+#grafuicamos la top data period
 plt.figure(figsize=(12,6))
-sns.lineplot(data=top_data_period, x="year_of_release", y="global_sales", hue="platform")
-plt.title("evolucion de ventas globales por plataforma (2013 – 2016)")
+sns.lineplot(data=top_data_period, x="year_of_release", y="global_sales", hue="platform", ci=None)
+plt.title("evolucion de ventas globales por plataforma (2013–2016)")
 plt.show()
 
 # ¿Qué plataformas son líderes en ventas? ¿Cuáles crecen y cuáles se reducen? Elige varias plataformas potencialmente rentables.
@@ -239,6 +248,14 @@ for region in ["na_sales","eu_sales","jp_sales"]:
 # — Cómo formulaste las hipótesis nula y alternativa.
 # — Qué criterio utilizaste para probar las hipótesis y por qué.
 
+# hipotesis nula (h0) y alternativa (h1) XboxONE vs PC (reseñas de usuarios)
+# H0: promedio de las calificaciones de usuarios en xone es igual a la media en PC.
+# H1: promedio de las calificaciones de usuarios en xone es diferente a la media en PC.
+# accion vs deportes (reseñas de usuarios)
+
+# H0: promedio de las calificaciones de usuarios en juegos de accion es igual a la media en juegos de deportes
+# H1: promedio de las calificaciones de usuarios en juegos de accion es diferente a la media en juegos de deportes
+
 #se filtrar datos validos (sin NaN)
 xbox_scores = df_games[(df_games["platform"]=="XOne") & (df_games["user_score"].notna())]["user_score"]
 pc_scores   = df_games[(df_games["platform"]=="PC") & (df_games["user_score"].notna())]["user_score"]
@@ -259,3 +276,12 @@ alpha = 0.05
 print("\nConclusiones:")
 print("Hipótesis 1 (Xbox vs PC):", "Rechazo H0" if p_val1 < alpha else "No rechazo H0")
 print("Hipótesis 2 (Acción vs Deportes):", "Rechazo H0" if p_val2 < alpha else "No rechazo H0")
+
+# . Criterio de prueba
+# - Se utilizó una prueba t de Student para muestras independientes (stats.ttest_ind).
+# - Se especificó equal_var=False (versión de Welch), porque no podemos asumir que las varianzas de las dos poblaciones sean iguales.
+# - Este test compara las medias de dos grupos y calcula un estadístico t y un p-value.
+
+# 3. Nivel de significancia (α)
+# - Se fijó α = 0.05 como umbral.
+# - Esto significa que aceptamos un 5% de probabilidad de cometer un error tipo I (rechazar H0 cuando en realidad es cierta).
