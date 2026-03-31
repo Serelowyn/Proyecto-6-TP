@@ -186,3 +186,38 @@ plt.show()
 #ventas promedio por genero
 avg_genre_sales = df_games.groupby("genre")["global_sales"].mean().sort_values(ascending=False)
 print("ventas promedio por genero:\n", avg_genre_sales)
+
+# parte 4: Crea un perfil de usuario para cada región
+
+#top5 plataformas por region
+for region in ["na_sales","eu_sales","jp_sales"]:
+    top_platforms = df_games.groupby("platform")[region].sum().nlargest(5)
+    print(f"top5 plataformas en {region.upper()}:\n", top_platforms, "\n")
+
+    plt.figure(figsize=(10,6))
+    sns.barplot(x=top_platforms.index, y=top_platforms.values)
+    plt.title(f"top5 plataformas en {region.upper()}")
+    plt.ylabel("entas en milloines")
+    plt.show()
+
+# Top 5 géneros por región
+for region in ["na_sales","eu_sales","jp_sales"]:
+    top_genres = df_games.groupby("genre")[region].sum().nlargest(5)
+    print(f"top5 generos en {region.upper()}:\n", top_genres, "\n")
+
+    plt.figure(figsize=(10,6))
+    sns.barplot(x=top_genres.index, y=top_genres.values)
+    plt.title(f"Top 5 géneros en {region.upper()}")
+    plt.ylabel("Ventas (millones)")
+    plt.show()
+
+# Impacto de ESRB por región
+for region in ["na_sales","eu_sales","jp_sales"]:
+    esrb_sales = df_games.groupby("rating")[region].sum().sort_values(ascending=False)
+    print(f"ventas por clasificacion ESRB en {region.upper()}:\n", esrb_sales, "\n")
+
+    plt.figure(figsize=(10,6))
+    sns.barplot(x=esrb_sales.index, y=esrb_sales.values)
+    plt.title(f"ventas por ESRB en {region.upper()}")
+    plt.ylabel("ventas en milloines")
+    plt.show()
