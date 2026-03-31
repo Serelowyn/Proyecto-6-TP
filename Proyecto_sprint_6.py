@@ -15,14 +15,21 @@ df_games.head()
 df_games.info()
 df_games.describe()
 
+df_games.isna().sum()
+
 # parte 2: preparacion de los datos
 
 df_games.columns = df_games.columns.str.lower() #nombres en minusculas
 df_games["user_score"] = pd.to_numeric(df_games["user_score"], errors="coerce") #conversion de object a float
 df_games["year_of_release"] = df_games["year_of_release"].astype("Int64") #conversion de float64 a integer
 
+df_games["rating"] = df_games["rating"].fillna("tdb")
+
 #se crea una columna nueva al dataframe para ver la suma de todas las regiones
 df_games["global_sales"] = df_games[["na_sales","eu_sales","jp_sales","other_sales"]].sum(axis=1)
+
+df_games["global_sales"] = pd.to_numeric(df_games["global_sales"], errors="coerce")
+
 df_games.info()
 
 # Paso 3. Analiza los datos
